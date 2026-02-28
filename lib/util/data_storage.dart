@@ -1,0 +1,25 @@
+import 'data_models.dart';
+
+List<NoteModel> all_notes = [
+  NoteModel(1, "C♭"),
+  NoteModel(1, "C"),
+  NoteModel(1, "C♯"),
+  NoteModel(1, "D♭"),
+  NoteModel(1, "D"),
+  NoteModel(1, "D♯"),
+  NoteModel(1, "E♭"),
+  NoteModel(1, "E"),
+  NoteModel(1, "E♯"),
+  NoteModel(1, "F♭"),
+  NoteModel(1, "F"),
+  NoteModel(1, "F♯"),
+  NoteModel(1, "G♭"),
+  NoteModel(1, "G"),
+  NoteModel(1, "G♯"),
+  NoteModel(1, "A♭"),
+  NoteModel(1, "A"),
+  NoteModel(1, "A♯"),
+  NoteModel(1, "B♭"),
+  NoteModel(1, "B"),
+  NoteModel(1, "B♯"),
+];

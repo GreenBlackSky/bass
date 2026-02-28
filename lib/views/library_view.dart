@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import '../widgets/card_widget.dart';
+import '../util/data_models.dart';
+import '../util/data_storage.dart';
 
 class LibraryView extends StatefulWidget {
   const LibraryView({super.key});
@@ -15,7 +17,7 @@ class _LibraryViewState extends State<LibraryView> {
     return Scaffold(
       appBar: AppBar(title: Text("Bass helper")),
       body: Center(
-        child: CardWidget()
+        child: ListView(children: all_notes.map<CardWidget>((NoteModel n) => CardWidget(n)).toList())
       ),
     );
   }
