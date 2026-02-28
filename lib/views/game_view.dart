@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
 
-class LibraryView extends StatefulWidget {
-  const LibraryView({super.key});
+class GameView extends StatefulWidget {
+  const GameView({super.key});
 
   @override
-  State<LibraryView> createState() => _LibraryViewState();
+  State<GameView> createState() => _GameViewState();
 }
 
-class _LibraryViewState extends State<LibraryView> {
+class _GameViewState extends State<GameView> {
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text("Bass helper")),
       body: Center(
-        child: Text("Library")
+        child: Text("GAME")
       ),
     );
   }
