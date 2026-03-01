@@ -1,29 +1,6 @@
 import 'package:simple_sheet_music/simple_sheet_music.dart';
+import 'package:numerus/numerus.dart';
 
-
-Map<String, String> modern2solfegio = {
-  "C♭": "Do♭",
-  "C": "Do",
-  "C♯": "Do♯",
-  "D♭": "Re♭",
-  "D": "Re",
-  "D♯": "Re♯",
-  "E♭": "Mi♭",
-  "E": "Mi",
-  "E♯": "Mi♯",
-  "F♭": "Fa♭",
-  "F": "Fa",
-  "F♯": "Fa♯",
-  "G♭": "Sol♭",
-  "G": "Sol",
-  "G♯": "Sol♯",
-  "A♭": "La♭",
-  "A": "La",
-  "A♯": "La♯",
-  "B♭": "Si♭",
-  "B": "Si",
-  "B♯": "Si♯",
-};
 
 String modern2tab(String modern, int octave) {
   return "---";
@@ -40,9 +17,12 @@ double modern2pitch(String modern, int octave) {
 class NoteModel {
   int octave;
   String modern;
+  String solfegio;
   String length;
-  NoteModel(this.octave, this.modern, {this.length = "N"});
+  Note sheet;
+  NoteModel(this.octave, this.modern, this.solfegio, this.sheet, {this.length = "N"});
 
+  String octaveStr() {return octave.toRomanNumeralString()!;}
   // double pitch() {
   //   return modern2pitch(modern, octave);
   // }
@@ -50,12 +30,4 @@ class NoteModel {
   // String tab() {
   //   return modern2tab(modern, octave);
   // }
-
-  // Note sheet() {
-  //   return modern2sheet(modern, octave, length);
-  // }
-
-  String solfegio() {
-    return modern2solfegio[modern]!;
-  }
 }
