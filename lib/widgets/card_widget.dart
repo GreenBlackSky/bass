@@ -33,17 +33,41 @@ class BigCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sheetMusicSize = MediaQuery.of(context).size;
-    final width = sheetMusicSize.width;
-    final height = sheetMusicSize.height / 10;
+    final width = sheetMusicSize.width / 2;
+    final height = sheetMusicSize.height / 15;
+    final bassClef = Clef(ClefType.bass);
     return Column(
       children: [
-        Text(note.solfegio, style: TextStyle(fontSize: 30)),
-        SimpleSheetMusic(
-          height: height,
-          width: width,
-          measures: [
-            Measure([note.sheet]),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            Text("Modern notation:"),
+            Text(note.modern, style: TextStyle(fontSize: 30)),
           ],
+        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            Text("Classical notation:"),
+            Text(note.solfegio, style: TextStyle(fontSize: 30)),
+          ],
+        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            Text("Sheet music:"),
+            SimpleSheetMusic(
+              height: height,
+              width: width,
+              measures: [
+                Measure([bassClef, note.sheet]),
+              ],
+            ),
+          ],
+        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [Text("Pitch:"), Text("${note.pitch} Hz")],
         ),
       ],
     );
