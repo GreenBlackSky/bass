@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 
-class MainMenuView extends StatefulWidget {
-  const MainMenuView({super.key});
+class MenuButton extends StatelessWidget {
+  final IconData icon;
+  final String text;
+  final Function() onPressed;
+
+  const MenuButton(this.icon, this.text, this.onPressed, {super.key});
 
   @override
-  State<MainMenuView> createState() => _MainMenuViewState();
-}
-
-class _MainMenuViewState extends State<MainMenuView> {
-  Widget createButton(IconData icon, String text, Function() onPressed) {
+  Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: SizedBox(
@@ -27,7 +27,16 @@ class _MainMenuViewState extends State<MainMenuView> {
       ),
     );
   }
+}
 
+class MainMenuView extends StatefulWidget {
+  const MainMenuView({super.key});
+
+  @override
+  State<MainMenuView> createState() => _MainMenuViewState();
+}
+
+class _MainMenuViewState extends State<MainMenuView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -36,22 +45,22 @@ class _MainMenuViewState extends State<MainMenuView> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            createButton(
+            MenuButton(
               Icons.games,
               "Play",
               () => Navigator.pushNamed(context, '/game'),
             ),
-            createButton(
+            MenuButton(
               Icons.menu_book,
               "Library",
               () => Navigator.pushNamed(context, '/library'),
             ),
-            createButton(
+            MenuButton(
               Icons.punch_clock,
               "Metronome",
               () => Navigator.pushNamed(context, '/metronome'),
             ),
-            createButton(
+            MenuButton(
               Icons.mic,
               "Pitch detection",
               () => Navigator.pushNamed(context, '/pitch'),

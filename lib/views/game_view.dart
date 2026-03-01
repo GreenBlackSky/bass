@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../widgets/static_fretboard_widget.dart';
+import "../util/data_storage.dart";
 
 class GameView extends StatefulWidget {
   const GameView({super.key});
@@ -14,6 +16,7 @@ class _GameViewState extends State<GameView> {
     return Scaffold(
       appBar: AppBar(title: Text("Bass helper")),
       body: Center(
+        // child: BassFretboard(note:allNotes[28])
         child: Text("GAME")
       ),
     );
